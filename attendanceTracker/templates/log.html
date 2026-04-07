@@ -1,0 +1,40 @@
+
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'css/log_style.css' %}">
+</head>
+<body>
+    <img src="{% static 'images/attendance.jpg' %}" alt="My image"><br>
+    <form method="post">
+        {% csrf_token %}
+    
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date">
+    
+        <button type="submit">Filter</button>
+    </form>
+
+
+    <table>
+            <tr>
+                <th> STUDENT NAME </th>
+                <th> COURSE </th>
+                <th> DATE </th><br>
+            </tr>
+            {% for record in  attendance_all  %}
+                <tr>
+                    <td>{{ record.student_name }}</td>
+                    <td>{{ record.course }}</td>
+                    <td>{{ record.attendance_date }}</td>
+                </tr>
+            {% endfor %}
+    </table>
+
+    <a href="/"> Return to Home</a>
+</body>
+</html>
